@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Portfolio</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #111; color: #fff; }
+        .debug { background: #222; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .portfolio-card { background: #333; padding: 15px; margin: 10px; border-radius: 8px; }
+        .clear-filters { background: #ff9900; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        .filter-info { background: #444; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="debug">
+        <h1>Portfolio Debug Page</h1>
+        <p>This page tests the portfolio functionality without the full styling.</p>
+    </div>
+
+    <div class="filter-info" id="filter-info">
+        <span class="filter-count">Loading...</span>
+        <button class="clear-filters" id="clear-filters-btn">Clear All Filters</button>
+    </div>
+
+    <div id="portfolio-grid" class="portfolio-grid">
+        <div style="padding: 20px; text-align: center;">Loading portfolio entries...</div>
+    </div>
+
+    <div class="debug">
+        <h3>Console Output:</h3>
+        <div id="console-output"></div>
+    </div>
+
+    <!-- Hidden checkboxes for filters (simulating the main page) -->
+    <input type="checkbox" id="disc-rob" class="discipline-toggle" hidden>
+    <input type="checkbox" id="disc-ai" class="discipline-toggle" hidden>
+    <input type="checkbox" id="disc-elec" class="discipline-toggle" hidden>
+    <input type="checkbox" id="ind-health" class="industry-toggle" hidden>
+    <input type="checkbox" id="ind-surg" class="industry-toggle" hidden>
+    <input type="checkbox" id="ind-metro" class="industry-toggle" hidden>
+    <input type="checkbox" id="ind-agri" class="industry-toggle" hidden>
+    <input type="checkbox" id="ind-xr" class="industry-toggle" hidden>
+
+    <script>
+        // Override console.log to also display on page
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        function addToOutput(message, type = 'log') {
+            const output = document.getElementById('console-output');
+            const div = document.createElement('div');
+            div.style.color = type === 'error' ? '#ff6666' : type === 'warn' ? '#ffaa66' : '#66ff66';
+            div.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToOutput(args.join(' '), 'log');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToOutput(args.join(' '), 'error');
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addToOutput(args.join(' '), 'warn');
+        };
+        
+        console.log('🚀 Debug page loaded');
+        console.log('📍 Location: ' + window.location.href);
+    </script>
+    
+    <script src="scripts.js"></script>
+</body>
+</html>
